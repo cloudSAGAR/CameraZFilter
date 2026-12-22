@@ -1,0 +1,9 @@
+__pycache__/
+node_modules/
+package-lock.json
+move-sheets/source/frames/
+move-sheets/source/preview/
+move-sheets/source/out/
+move-sheets/source/index.html
+move-sheets/source/clips.json
+.DS_Store
