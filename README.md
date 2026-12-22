@@ -10,6 +10,7 @@ master copy.
 | --- | --- |
 | `camera-z-filter/` | The skill: `SKILL.md`, reference files, example tracks and the checker script. |
 | `move-sheets/` | Three looping 9:16 videos that show all 29 shot codes. |
+| `move-sheets/previews/` | Smaller moving previews, shown below. |
 | `move-sheets/source/` | The code that renders the move sheets. |
 | `CHANGELOG.md` | What changed in each version. |
 
@@ -36,13 +37,29 @@ for f in camera-z-filter/assets/*.json; do python3 camera-z-filter/scripts/ztrac
 
 ## Move sheets
 
-| Video | Shows |
-| --- | --- |
-| `camera-z-sheet-1-travel-moves.mp4` | 14 travel moves and the speed key |
-| `camera-z-sheet-2-angles-focus-ending.mp4` | 6 angles, 2 focus shots and the ending shot |
-| `camera-z-sheet-3-transitions.mp4` | 6 transitions |
+Moving previews of all 29 shot codes. Tap a preview or its link for the full-quality video.
 
-To render them again you need Node, ffmpeg, Google Chrome, the Inter fonts, and Python with
+### 1. Travel moves: 14 codes and the speed key
+
+[![1. Travel moves: 14 codes and the speed key](move-sheets/previews/camera-z-sheet-1-travel-moves.gif)](move-sheets/camera-z-sheet-1-travel-moves.mp4)
+
+[Full video (1080 x 1920)](move-sheets/camera-z-sheet-1-travel-moves.mp4)
+
+### 2. Angles, focus and ending: 9 codes
+
+[![2. Angles, focus and ending: 9 codes](move-sheets/previews/camera-z-sheet-2-angles-focus-ending.gif)](move-sheets/camera-z-sheet-2-angles-focus-ending.mp4)
+
+[Full video (1080 x 1920)](move-sheets/camera-z-sheet-2-angles-focus-ending.mp4)
+
+### 3. Transitions: 6 codes
+
+[![3. Transitions: 6 codes](move-sheets/previews/camera-z-sheet-3-transitions.gif)](move-sheets/camera-z-sheet-3-transitions.mp4)
+
+[Full video (1080 x 1920)](move-sheets/camera-z-sheet-3-transitions.mp4)
+
+### Render them again
+
+You need Node, ffmpeg, Google Chrome, the Inter fonts, and Python with
 `playwright`, `opencv-python`, `numpy` and `pillow`. The Chrome and font paths are set inside
 `render.py` and `compose.py`.
 
