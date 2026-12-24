@@ -6,7 +6,8 @@ third of the reference's speed. The plan was right; the model's footage was slow
 how to see that in numbers and what to do about it.
 
 Contents: 1. Measure a finished video · 2. Target numbers · 3. What an AI model does to a plan ·
-4. Seven rules for AI video · 5. Edit-side camera polish · 6. What polish cannot do
+4. Seven rules for AI video · 5. Edit-side camera polish · 6. What polish cannot do ·
+7. What the rules achieved
 
 ## 1. Measure a finished video
 
@@ -22,6 +23,8 @@ and put the table in the report to the owner.
 | --- | --- |
 | Camera moves per 10 s | Pushes and pulls of a quarter second or more. Density. |
 | Median push length, peak | How long a push lasts and how fast it gets (zoom rate, %/s). |
+| Moves over 200 / 300 %/s | How many moves reach drive speed and snap speed. Read this with the median: adding slow creeps lowers the median without making the video slower. |
+| Mean zoom rate | Average size change per second over the whole video: overall energy. |
 | Time HOLD / S1 / S2 / S3 / S4 | Share of runtime in each speed tier (speed-and-easing.md). |
 | Longest still stretch | Longest run under 10 %/s on every axis. |
 | Average roll | Horizon roll in degrees per second, averaged over the whole video. |
@@ -115,3 +118,25 @@ Measured on the same render before and after polish: repeated frames 23.7% to 0.
 longest still 1.27 s to 0.71 s, moves per 10 s 4.6 to 6.1. Peak push speed and time at S4 did not
 move. Polish fixes smoothness and stillness; it cannot add speed that is not in the footage. If
 the peak speed is under about 150 %/s after polish, regenerate with rules 1 and 2.
+
+## 7. What the rules achieved
+
+The same story, regenerated with rules 1-7 (ten clips, 53 s of footage for 33 s of screen time)
+and polished as in section 5:
+
+| Measure | Video 4 (reference) | First render | With the rules |
+| --- | --- | --- | --- |
+| Camera moves (pushes and pulls) | 25 | 15 | 20 |
+| Moves over 200 %/s | 15 | 4 | 8 |
+| Moves over 300 %/s | 14 | 1 | 5 |
+| Mean zoom rate | 80 %/s | 45 %/s | 89 %/s |
+| Time at S3 + S4 | 49% | 33% | 52% |
+| Time at S4 | 20% | 4% | 12% |
+| Average roll | 23 deg/s | 5 deg/s | 18 deg/s |
+| Longest still stretch | 0.77 s | 1.27 s | 0.38 s |
+| Repeated frames | 4.5% | 23.7% | 1.1% |
+
+Overall energy, roll and smoothness reach the reference. Two things do not yet: the count of
+moves (20 against 25) and the half-second lunges above 300 %/s (5 against 14). The next lever is
+more compression on the lunges only: generate push clips at twice their slot or more, and keep
+the reaction and reading phases near real speed.

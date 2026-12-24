@@ -13,7 +13,7 @@ The grammar in one breath: one unbroken camera flight per topic, following one h
 sentence, breathing in and out about once a second, landing softly on each noun as the narrator
 says it, and never standing still.
 
-Version: 1.2.0 (change log: `CHANGELOG.md` in the repository)
+Version: 1.2.1 (change log: `CHANGELOG.md` in the repository)
 
 ## Source of truth: the GitHub repository
 

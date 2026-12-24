@@ -2,6 +2,13 @@
 
 Newest first. The version number is the `Version:` line in `camera-z-filter/SKILL.md`.
 
+## 1.2.1 - 2026-12-24
+
+- `zmeasure.py` also reports the moves over 200 and 300 %/s and the mean zoom rate, because the
+  median push peak drops when slow creeps are added.
+- `measure-and-match.md` section 7: the measured result of the 1.2.0 rules on the same story, and
+  what still falls short of the reference.
+
 ## 1.2.0 - 2026-12-24
 
 Learned from the first full run through an AI video model: the track passed the checker, and the
