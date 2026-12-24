@@ -13,7 +13,7 @@ The grammar in one breath: one unbroken camera flight per topic, following one h
 sentence, breathing in and out about once a second, landing softly on each noun as the narrator
 says it, and never standing still.
 
-Version: 1.1.0 (change log: `CHANGELOG.md` in the repository)
+Version: 1.2.0 (change log: `CHANGELOG.md` in the repository)
 
 ## Source of truth: the GitHub repository
 
@@ -112,8 +112,9 @@ generic zoom.
 
 Density: a phrase is the smallest unit the camera reacts to, not a quota. Fast moves take one
 phrase; an S1 creep or a ride runs under several. At `full` strength aim for an average phase of
-1.2-1.7 s for a code engine and 1.5-2.5 s for an AI video model (a model follows only 3-5
-described moves in an 8-10 s clip). In `blend` the written shots set the density: usually one or
+1.2-1.7 s for a code engine and 1.2-2.0 s for an AI video model. A model performs 2-3 described
+moves per clip well and spreads more than that thin, so plan short clips (one clause each) and
+read `references/measure-and-match.md` before writing output C for an AI video model. In `blend` the written shots set the density: usually one or
 two moves per shot, plus the house hold if the workflow has one.
 
 A highlight, glow, cutaway or scale prop (/XrayIris, /PropDropIn, `highlight`) adds something to
@@ -219,6 +220,20 @@ per phase plus the conventions they use. `references/adapters.md`, sections 2 an
 
 Then stop and wait. The workflow's own approval gates still apply after this skill returns.
 
+## After a render exists: measure, then match
+
+A clean check proves the plan, not the footage. When a video made from the track exists, measure
+it against its reference before calling the camera done:
+
+```bash
+python3 scripts/zmeasure.py reference.mp4 render.mp4
+```
+
+Report the table to the owner. If the render is slower, stiller or rougher than the reference,
+`references/measure-and-match.md` says what to do: the free edit-side polish first (time ramps,
+digital creep, roll, unique frames), and a shorter-clip, over-generated regeneration when the
+peak speed is still low. Measuring and polishing change no script and no skill.
+
 ## Strength and house rules
 
 A channel's locked rules outrank this filter. The filter is a lens put over a workflow, not a
@@ -255,4 +270,5 @@ when it is used, its usual speed. No need to run the steps.
 | `references/z-track-format.md` | Writing the track in step 6; what the checker does and does not check. |
 | `references/adapters.md` | Writing outputs B and C. |
 | `references/reference-timelines.md` | A move is hard to imagine: see how the references did it, second by second. |
+| `references/measure-and-match.md` | The engine is an AI video model, or a finished render needs comparing with a reference. |
 | `assets/reference-v2-track.json`, `assets/reference-v3-track.json` | Ground truth tracks; copy their shape. |

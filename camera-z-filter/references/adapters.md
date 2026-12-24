@@ -51,7 +51,7 @@ what a camera operator would be told.
 | --- | --- |
 | S1 | "a very slow, barely noticeable creep" / "drifts slowly" |
 | S2 | "a smooth, steady glide" |
-| S3 | "a fast, decisive push that eases smoothly" / "sweeps quickly" |
+| S3 | "a whip-fast push, arriving fast and slowing over a full second" / "sweeps quickly" |
 | S4 | "a whip-fast snap with motion blur" |
 
 ### Landing wording
@@ -97,15 +97,26 @@ last half second; the camera settles and holds on the cable.
 ### Clip planning
 
 - The track may stay as dense as the story needs; output C is where phases are merged for the
-  model. Aim for 3-5 described moves in an 8-10 s clip. Merge neighbours that go the same way
-  into one described move, and keep the push-pull turns and the landings on keywords.
+  model. Aim for 2-3 described moves per clip and one clause of narration per clip (3-5 s of
+  screen time). Merge neighbours that go the same way into one described move, and keep the
+  push-pull turns and the landings on keywords. (Before 1.2.0 this said 3-5 moves in an 8-10 s
+  clip; measured renders showed that a model spreads that many moves thin, at about a third of
+  reference speed.)
+- Ask for about 1.6 times the screen time and compress the clip in the edit. Put each landing on
+  its word there, not in the prompt. Write roll into every travel move with a number, start each
+  clip mid-move, and add "slow drifting camera" to the avoid list. The reasons and the edit recipe
+  are in `measure-and-match.md`.
 - Plan clips at take borders first. Inside a long take, break at a phase that lands in a `creep`
   on the hero object: that frame is easy to continue from.
 - Where the model accepts a start frame, give the next clip the last frame of the one before,
   and write its first line as holding that exact framing before the move begins.
 - /ObjectFillMorph is two clips: A ends with the object filling the frame, B starts with it
   filling the frame in the new place. Match the object's position and size at the join.
-- /FlipWipe, /MatchGraphic and the blur of a /WhipPan are finished in the edit.
+- /FlipWipe, /MatchGraphic and the blur of a /WhipPan are finished in the edit. So are exact
+  graphics such as a binocular mask, a dotted outline or a ring: generate the shot clean and draw
+  them over it.
+- Master at the model's own frame rate (usually 24 fps). Converting 24 to 30 fps repeats one
+  frame in five and makes a correct move judder.
 - Say the lens look and the centre line in every clip. Models drift back to a normal lens and a
   static frame when they are not reminded.
 - The workflow's own prompt rules (style formula, reality sheet, negative list, credit gates,

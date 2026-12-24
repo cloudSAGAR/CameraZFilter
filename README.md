@@ -29,6 +29,12 @@ Ask Claude for the change, for example "in Camera Z filter, make the S3 landing 
 the repo". Claude edits the files here, runs the checker, raises the version, adds a change log
 entry and pushes.
 
+Compare a finished video's camera with a reference (needs `opencv-python` and `numpy`):
+
+```bash
+python3 camera-z-filter/scripts/zmeasure.py reference.mp4 render.mp4
+```
+
 Check the example tracks by hand:
 
 ```bash
