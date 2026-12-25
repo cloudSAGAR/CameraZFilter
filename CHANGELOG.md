@@ -2,6 +2,26 @@
 
 Newest first. The version number is the `Version:` line in `camera-z-filter/SKILL.md`.
 
+## 1.3.0 - 2026-12-25
+
+Learned from a test that met every measured target and was still rejected: its opening was a
+swirl through branches before the hero object appeared, and the camera never settled. The owner
+supplied a 6 s example of the camera to follow from now on.
+
+- New rule 15, "Move, land, rest": every move is a straight line to or from the hero object,
+  lands softly and is followed by about a second of slow creep. The opening frame shows the hero
+  object and the first move goes straight to it. Arcs, orbits and tilts need a reason in the line.
+- `reference-timelines.md`: "The owner's example", the 6 s clip second by second, with its
+  measured numbers.
+- `measure-and-match.md`: new section 8 with the measured comparison, what went wrong and the
+  camera sentence to use; rule 4 (roll only where the move has a reason) and rule 5 (tell the
+  model to rest; "never stops moving" and "slow drifting camera" are gone) rewritten; the targets
+  are stated as checks, not goals.
+- `adapters.md`: the AI video clip template now alternates MOVE and REST lines and avoids
+  orbiting, arcing and swirling instead of "static camera".
+- `SKILL.md`: the numbers are a check, not a goal; the one-world check gains "no decoration".
+- No change to the 29 codes, the track format, the checker or `zmeasure.py`.
+
 ## 1.2.1 - 2026-12-24
 
 - `zmeasure.py` also reports the moves over 200 and 300 %/s and the mean zoom rate, because the

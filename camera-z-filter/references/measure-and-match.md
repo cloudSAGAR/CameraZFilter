@@ -7,7 +7,7 @@ how to see that in numbers and what to do about it.
 
 Contents: 1. Measure a finished video · 2. Target numbers · 3. What an AI model does to a plan ·
 4. Seven rules for AI video · 5. Edit-side camera polish · 6. What polish cannot do ·
-7. What the rules achieved
+7. What the rules achieved · 8. Move, land, rest: the correction of 1.3.0
 
 ## 1. Measure a finished video
 
@@ -51,6 +51,10 @@ each, converted from 24 to 30 fps.
 | Repeated frames | 4.5% | 23.7% | under 3% |
 | Frame-to-frame shake | 5 | 13 | under 8 |
 
+These targets are floors to check a render against, not goals to chase. Section 8 shows a cut that
+met them and was rejected by the owner as restless, and the owner's own example, which sits below
+two of them and is the model to follow. Read the "aim for" column together with section 8.
+
 Video 4 also changes the picture about 19 times in 33 s (cuts into cutaways, whips, a few plain
 cuts). Rule 1 of the skill (one take per topic) was measured on Videos 2 and 3 and is unchanged;
 whether a single-story short should cut that often is the owner's call.
@@ -76,14 +80,18 @@ whether a single-story short should cut that often is the owner's call.
 3. **Place the landing in the edit.** With spare footage, the edit can put each landing on its
    word exactly (section 5). Write the prompt for the right order of moves; do not rely on its
    timings.
-4. **Write roll into every travel move**, with a number: "the horizon tilted about 20 degrees,
-   levelling as the camera arrives". Keep faces level.
-5. **Use speed words the model obeys.** S3: "a whip-fast push, arriving fast and slowing over a
-   full second". S4: "a whip-fast snap with motion blur". Describe the camera once per clip as "a
-   fast, agile flying camera held very close to the subject", and put "slow drifting camera" in
-   the avoid list.
-6. **Start mid-move.** "The first frame is already in fast motion: ..." A clip that begins on a
-   settled frame wastes its first half second.
+4. **Write roll only where the move has a reason for it**, with a number: an opening dive ("the
+   horizon tilted about 25 degrees, levelling as the camera comes down") or a whip. Keep faces
+   level. (1.2.0 said every travel move; that gave a roll of 31-37 deg/s against 16-20 in the
+   owner's example, and read as swirling.)
+5. **Use speed words the model obeys, and tell it to rest.** S3: "a whip-fast push, arriving fast
+   and slowing over a full second". S4: "a whip-fast snap with motion blur". Describe the camera
+   once per clip with the CAMERA sentence of section 8, and label the timed lines MOVE and REST.
+   (1.2.0 said "a fast, agile flying camera" that "never stops moving", with "slow drifting
+   camera" in the avoid list. The model obeyed: the camera never rested.)
+6. **Start mid-move, on the object.** "The first frame is already in fast motion and already
+   shows {hero}: ..." A clip that begins on a settled frame wastes its first half second; a clip
+   that begins on something else (branches, sky) wastes its first second.
 7. **Join short clips with the transitions, not with hope.** Between two clips of one take use an
    object-fill match (A ends with the object filling the frame, B starts there), a through-pass
    (a notch, a lens, a doorway), or a three-frame snap blur. Whips stay for place changes. Exact
@@ -140,3 +148,79 @@ Overall energy, roll and smoothness reach the reference. Two things do not yet: 
 moves (20 against 25) and the half-second lunges above 300 %/s (5 against 14). The next lever is
 more compression on the lunges only: generate push clips at twice their slot or more, and keep
 the reaction and reading phases near real speed.
+
+## 8. Move, land, rest: the correction of 1.3.0
+
+On 25 Dec 2026 a 20 s test met every target in section 2 and the owner rejected its camera: the
+opening was "a useless rounded move" (a swirl down through branches before the hand appeared), and
+the rest never settled. The owner supplied a 6 s example of the camera he wants (the opening of
+his own 2D short: a man eats a handful of snow so that his breath will not show). It is the
+example to follow from now on; its timeline is in `reference-timelines.md`.
+
+Measured on the same six seconds of story:
+
+| Measure | Owner's example | Rejected test | Corrected test |
+| --- | --- | --- | --- |
+| Moves (pushes and pulls) | 4 | 6 | 5 |
+| Median push peak | 126 %/s | 163 %/s | 188 %/s |
+| Time at S4 | 15% | 25% | 9% |
+| Average roll | 20 deg/s | 35 deg/s | 34 deg/s (one opening dive) |
+
+Over six seconds the numbers hardly separate the rejected test from the corrected one. The
+difference is in what each move does: a swirl through branches against a straight dive to the
+hand; a slide between two faces against one pull-back. That is why the example, not the table,
+is the rule.
+
+And over the whole 20 s:
+
+| Measure | Owner's 2D version | Rejected test | Corrected test |
+| --- | --- | --- | --- |
+| Moves per 10 s | 7.4 | 8.9 | 7.9 |
+| Time at S4 | 14% | 21% | 8% |
+| Average roll | 16 deg/s | 31 deg/s | 10 deg/s |
+| Frame-to-frame shake | 21 | 16 | 10 |
+| Longest still stretch | 0.27 s | 0.29 s | 0.29 s |
+
+What went wrong, so it is not repeated:
+
+- **The numbers were chased.** Speed ramps, punch-ins and tilts were added in the edit to lift the
+  median push peak over 200 %/s. The example's pushes peak near 125 %/s and feel right, because
+  each one is short, straight, lands on the object and is followed by a rest. The added moves
+  raised the count to 8.9 per 10 s and the time at S4 to 21%.
+- **The prompts forbade rest.** "A fast, agile flying camera that never stops moving", with
+  "static camera" and "slow drifting camera" in the avoid list, produced a camera that wandered
+  through every second.
+- **Roll was written into every travel move.** The example tilts once, in the opening dive.
+- **The first frame did not show the hero object.**
+
+What to do instead:
+
+1. Plan each clause as MOVE, land, REST. A move takes 0.4-0.7 s of screen time; the rest takes
+   about a second and is an S1 creep of 10 %/s or more toward the object, never a dead hold.
+2. Every move is a straight line to or from the hero object: a dive, a push, a rise with the
+   object, a pull-back. Orbits, arcs and sway need a reason in the line being spoken.
+3. Let the story choose the move: a dive to the hand on the line about grabbing snow, a push to
+   the mouth on the line about breath, one long pull-back on the line about not being seen (he
+   disappears into the landscape).
+4. Use big scale changes rarely and on purpose: macro to wide in one pull is worth more than
+   three small moves.
+5. In the prompt, use this camera sentence and label the timed lines MOVE and REST:
+
+   ```
+   CAMERA: a wide-angle lens held close to the subject. It makes only the few moves written
+   below, one at a time. Every move is a straight line directly toward or directly away from the
+   story object: it starts fast, then slows over a full second into a soft landing with the
+   object large in the centre. After each landing the camera RESTS on the object for about a
+   second, only creeping forward very slowly, so the viewer can read it, before the next move
+   begins. No orbiting, no arcing around the subject, no swirling, no spinning, no wandering; the
+   horizon stays level unless a tilt is written.
+   ```
+
+   Avoid list: "orbiting camera, arcing camera, swirling camera, spinning camera, restless camera
+   that never settles, handheld shake". Do not list "static camera" or "slow drifting camera".
+6. In the edit, add digital zoom only as a creep under a rest, in the direction the clip already
+   moves, and no roll. Rules 1-3 and 7 of section 4 (short clips, over-generate and compress,
+   land in the edit, designed joins) still hold.
+
+With that wording, four regenerated clips each came back as written on the first take: one or two
+straight moves, soft landings, rests, and nothing at S4.

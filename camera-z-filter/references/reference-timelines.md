@@ -20,6 +20,29 @@ The "Words" column describes the story beat in our own words. It is not the narr
 - **The hook is never a wide establishing shot.** Both open close, low and already moving.
 - **The ending is the slowest shot.** Video 2 ends on the one planned hold; Video 3 on a
   /ReactionCreep.
+- **The owner's example (below) is the shortest lesson:** four straight moves in six seconds,
+  each one landing softly and resting for about a second. Follow it when in doubt.
+
+## The owner's example: move, land, rest (5.9 s, 30 fps)
+
+Supplied by the owner on 25 Dec 2026 as the camera to follow in every future video: "perfect
+camera moves, angle, speed and smooth landing". Measured: 4 moves, median push peak 126 %/s, the
+one pull 536 %/s, roll 20 deg/s, 8% hold, 15% S4.
+
+| Time | Words (ours) | What the camera does | Tier | Why |
+| --- | --- | --- | --- | --- |
+| 0.0-0.45 | he grabs snow | Already moving, the man and his hand in frame, horizon tilted about 30 degrees: one straight dive to the hand, levelling as it comes down. | S3 (129 %/s) | The line is about the hand. |
+| 0.45-1.5 | a handful of snow | Lands on the hand; it scoops and lifts the snow until it fills the frame. Slow creep only. | S1 | Time to read the object. |
+| 1.5-1.9 | to his mouth | Rises with the handful, pulling back a little, to his face. | S3, lateral | Follows the object, not a new idea. |
+| 1.9-2.9 | he eats it | Rests on his face in three-quarter view as the snow goes in. Slow creep. | S1 | Reaction gets time. |
+| 3.0-3.7 | his breath | One straight push from the face to a macro of his lips. | S3 (122 %/s) | The line is about breath. |
+| 3.7-4.0 | cooled | Rests on the lips; a faint glow on the breath fades (land, then glow). | S1 | |
+| 4.0-5.7 | would not be seen | One long straight pull-back, macro to the man lying down, to a high wide view where he is lost in the landscape; slows over the last half second. | S4 easing to S1 (536 %/s) | The move is the meaning: he disappears. |
+| 5.7-5.9 | | Whip to the next place. | S4 | Topic change. |
+
+What to copy: the first frame shows the hero object; every move is a straight line to or from
+it; each landing is followed by a rest; the only tilt is in the opening dive; there is no orbit;
+the one big scale change carries the idea of the sentence.
 
 ## Video 2: glass-cup short (26.5 s, 30 fps)
 

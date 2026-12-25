@@ -66,17 +66,23 @@ what a camera operator would be told.
 ### Clip template, `full` strength
 
 ```
-{N}-second vertical 9:16 shot. ONE continuous take with no cuts. The camera never stops moving
-and every move eases in and out smoothly. Wide-angle lens ({mm} mm look) held close to the
-subject. {hero} stays on the vertical centre line of the frame, above the lower third.
+{N}-second vertical 9:16 shot. ONE continuous take with no cuts. Wide-angle lens ({mm} mm look)
+held close to the subject. CAMERA: it makes only the few moves written below, one at a time.
+Every move is a straight line directly toward or directly away from {hero}: it starts fast, then
+slows over a full second into a soft landing with {hero} large in the centre. After each landing
+the camera RESTS on {hero} for about a second, only creeping forward very slowly, before the next
+move begins. No orbiting, no arcing around the subject, no swirling; the horizon stays level
+unless a tilt is written. {hero} stays on the vertical centre line, above the lower third.
 
-[0.0-1.1s] {start framing: size, angle, height}. {move at its tier}.
-[1.1-2.4s] {move}, {landing wording} on {land word}.
-[2.4-4.0s] {move}.
-...
-The shot ends still moving: {last landing}.
+[0.0-1.0s] MOVE 1, {a straight push / pull / rise}. The first frame is already in motion and
+           already shows {hero}: {start framing}. {move at its tier}, {landing wording}.
+[1.0-2.4s] REST 1, on {land word}. {what the object or the person does}. The camera only creeps.
+[2.4-3.2s] MOVE 2, {the next straight move}.
+[3.2-5.0s] REST 2, on {next object}. ...
+The shot ends still creeping: {last landing}.
 
-Avoid: static camera, locked-off tripod shot, hard cuts, telephoto compression, zoom-lens look.
+Avoid: orbiting camera, arcing camera, swirling camera, restless camera that never settles,
+handheld shake, hard cuts, telephoto compression, zoom-lens look.
 ```
 
 ### Clip template, `blend` strength
@@ -84,8 +90,8 @@ Avoid: static camera, locked-off tripod shot, hard cuts, telephoto compression, 
 Take the workflow's own clip template (it usually lives in the workflow's production skill, not
 its bible) and replace only its camera sentences. If the template is not at hand, write the
 camera lines shot by shot and let production place them. Do not import the
-lines "one continuous take", "never stops moving" or "avoid static camera" when the house rule
-is move-then-hold or hard cuts: they would fight the workflow. Use the tier and landing wording
+lines "one continuous take", "only creeping" or "no hard cuts" when the house rule is
+move-then-hold or hard cuts: they would fight the workflow. Use the tier and landing wording
 above inside the workflow's shot lines, for example:
 
 ```
@@ -103,8 +109,11 @@ last half second; the camera settles and holds on the cable.
   clip; measured renders showed that a model spreads that many moves thin, at about a third of
   reference speed.)
 - Ask for about 1.6 times the screen time and compress the clip in the edit. Put each landing on
-  its word there, not in the prompt. Write roll into every travel move with a number, start each
-  clip mid-move, and add "slow drifting camera" to the avoid list. The reasons and the edit recipe
+  its word there, not in the prompt. Label the timed lines MOVE and REST in turn, start each clip
+  mid-move with the hero object already in the frame, and write a tilt (with a number) only into
+  a move that has a reason for one, such as an opening dive or a whip. Never write "never stops
+  moving" or put "static camera" or "slow drifting camera" in the avoid list: the model then
+  never lets the camera rest (measure-and-match.md, section 8). The reasons and the edit recipe
   are in `measure-and-match.md`.
 - Plan clips at take borders first. Inside a long take, break at a phase that lands in a `creep`
   on the hero object: that frame is easy to continue from.
@@ -117,8 +126,11 @@ last half second; the camera settles and holds on the cable.
   them over it.
 - Master at the model's own frame rate (usually 24 fps). Converting 24 to 30 fps repeats one
   frame in five and makes a correct move judder.
-- Say the lens look and the centre line in every clip. Models drift back to a normal lens and a
-  static frame when they are not reminded.
+- Say the lens look and the centre line in every clip. Models drift back to a normal lens when
+  they are not reminded.
+- Keep a sight line in one straight flight where the story has one: along the rifle to the sight,
+  over the sight to the target; into the lens, then the view through it. One axis reads as one
+  thought.
 - The workflow's own prompt rules (style formula, reality sheet, negative list, credit gates,
   approval before generation) still apply. This adapter supplies the camera lines only.
 
