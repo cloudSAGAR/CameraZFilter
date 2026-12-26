@@ -10,10 +10,10 @@ camera behaves like the two Zack D. Films reference Shorts that were measured fr
 (793 and 1,426 frames tracked). Story, narration, cast, look and sound stay as they are.
 
 The grammar in one breath: one unbroken camera flight per topic, following one hero object per
-sentence, moving in a straight line to it, landing softly on each noun as the narrator says it,
-resting there in a slow creep while the viewer reads it, and then moving on.
+sentence, breathing in and out about once a second, landing softly on each noun as the narrator
+says it, and never standing still.
 
-Version: 1.3.0 (change log: `CHANGELOG.md` in the repository)
+Version: 1.2.1 (change log: `CHANGELOG.md` in the repository)
 
 ## Source of truth: the GitHub repository
 
@@ -160,16 +160,14 @@ Walk through the phases in order and confirm:
   behind the subject, not the outside view.
 - **Eye lines.** A person looks toward what they react to.
 - **The move serves the line.** Each move shows what the narrator is saying at that moment.
-- **Rest after speed.** Every landing is followed by a slow phase, so the viewer can read what the
-  camera found (rule 15). Two fast phases in a row are for a hook or a topic change only.
-- **No decoration.** Each arc, orbit and tilt can be explained by the line spoken over it. The
-  first move of the video goes straight to the hero object.
+- **Rest after speed.** After two or three fast phases the viewer gets a slow one to read what
+  the camera found.
 - **Reactions get time.** A face, or the object's own "reaction" (the ink finally flowing), lasts
   0.6 s or more, usually on an S1 creep.
 
 These are judgement checks. A break is fine when the story intends it; it is slop when it is random.
 
-## The 15 rules, and why each exists
+## The 14 rules, and why each exists
 
 1. **One take per topic.** Cuts give the viewer a place to swipe away; an unbroken flight does not.
 2. **One hero object per sentence, on the centre line.** In the references captions sit at about
@@ -191,17 +189,9 @@ These are judgement checks. A break is fine when the story intends it; it is slo
 10. **Two scales per take.** Each take visits a close size (CU or MACRO) and an open size (MS or
     wider), and most sentences do too. The contrast makes a push feel like a discovery.
 11. **Wide lens, close camera.** The camera body travels (a dolly). No telephoto, no optical zoom.
-12. **Roll in transit, level on faces.** Dutch roll belongs to travelling moves and object shots
-    that have a reason for it (rule 15): an opening dive, a whip, a fall. Not to every move.
+12. **Roll in transit, level on faces.** Dutch roll belongs to travelling moves and object shots.
 13. **Start moving.** Frame 1 is already inside a move.
 14. **End slow.** The last shot is an S1 creep on a reaction or a result, or the one planned hold.
-15. **Move, land, rest.** Every move goes in a straight line to or from the hero object, lands
-    softly, and is followed by about a second of S1 creep on the object before the next move. A
-    move that circles, swirls or tilts for no story reason is decoration: it hides the object and
-    the viewer swipes. This matters most in the first second. The opening frame already shows the
-    hero object, and the first move goes straight to it. An /ArcOrbit, /SwayArc or /DutchTransit
-    needs a reason in the line being spoken. See "The owner's example" in
-    `references/reference-timelines.md`.
 
 ## What to deliver
 
@@ -244,11 +234,6 @@ Report the table to the owner. If the render is slower, stiller or rougher than 
 digital creep, roll, unique frames), and a shorter-clip, over-generated regeneration when the
 peak speed is still low. Measuring and polishing change no script and no skill.
 
-The numbers are a check, not a goal. Never add a push, a punch-in, a tilt or a speed ramp only to
-raise a measured number: a cut that hits every target can still be restless and hard to watch.
-When the numbers and the owner's example disagree, follow the example (rule 15) and report the
-numbers as they are.
-
 ## Strength and house rules
 
 A channel's locked rules outrank this filter. The filter is a lens put over a workflow, not a
@@ -256,7 +241,7 @@ replacement for it.
 
 | Strength | What is applied | What stays as written |
 | --- | --- | --- |
-| `full` | All 15 rules and all 29 codes. Shots may be merged into long takes; cuts become designed transitions. | Narration, story, cast, look, sound. |
+| `full` | All 14 rules and all 29 codes. Shots may be merged into long takes; cuts become designed transitions. | Narration, story, cast, look, sound. |
 | `blend` | Z phases, speed tiers, landings and shot codes inside each shot. | The script's shots and cuts, and every locked house rule (holds, lens, realism, graphics). |
 | `light` | Speed tiers and landings on the moves that already exist. | Shots, cuts, holds and angles. |
 
